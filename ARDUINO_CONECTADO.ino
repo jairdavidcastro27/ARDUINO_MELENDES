@@ -40,9 +40,9 @@ void medirColor(int &r, int &g, int &b) {
 }
 
 String detectarColor(int r, int g, int b) {
-  if ((r >= 120 && r <= 180) && (g >= 300 && g <= 340) && (b >= 230 && b <= 270)) {
+  if ((r >= 120 && r <= 180) && (g >= 300 && g <= 502) && (b >= 230 && b <= 390)) {
     return "ROJO";
-  } else if (r > 303 && g < 252 && b < 301) {
+  } else if (r > 303 && g < 252 && b < 380) {
     return "VERDE";
   } else {
     return "NINGUNO";
@@ -75,7 +75,7 @@ float leerTemperatura() {
 }
 
 void alarmaTemperatura(float temp) {
-  if (temp >= 65.0) {
+  if (temp >= 180.0) {
     tone(BUZZER, 400);  
     delay(200);
     noTone(BUZZER);
@@ -156,7 +156,7 @@ void loop() {
   Serial.print(" | Temp: "); Serial.print(temperature, 1); Serial.println("C");
 
   // Sonido según color o temperatura
-  if (temperature >= 65.0) {
+  if (temperature >= 180.0) {
     alarmaTemperatura(temperature);
   } else if (color == "ROJO" || color == "VERDE") {
     sonidoColor(color);
